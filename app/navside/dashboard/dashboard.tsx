@@ -1,258 +1,63 @@
-"use client"
+import type { GithubSummary } from "@/lib/github-summary"
+import { github, Group, Icon, SectionHeading } from "../../dashboard/xp"
 
-import { useEffect, useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Github, Star, Code, TrendingUp, Activity } from "lucide-react"
-import { buildGithubSummary, type GithubSummary } from "@/lib/github-summary"
+export default function DashboardPage({ summary }: { summary?: GithubSummary | null }) {
+  if (!summary) return <>
+    <SectionHeading section="overview" />
+    <p className="xp-note" role="status">{summary === undefined ? "Loading GitHub activity…" : "GitHub activity unavailable."}</p>
+  </>
 
-export default function DashboardPage() {
-  const [summary, setSummary] = useState<GithubSummary | null>(null)
-
-  useEffect(() => {
-    ;(async () => {
-      try {
-        const s = await buildGithubSummary("benjamalegni")
-        setSummary(s)
-      } catch (error) {
-        console.error("[Dashboard] Error fetching summary:", error)
-        setSummary(null)
-      }
-    })()
-  }, [])
-
-  const totals = summary?.totals
-  const weeklyActivity = summary?.weeklyActivity || []
-  const recentProjects = summary?.recentProjects || []
-  const developmentActivity = summary?.developmentActivity || []
-  const eventsError = summary?.eventsError
-  const maxWeeklyCommits = weeklyActivity.length > 0 ? Math.max(...weeklyActivity.map((d) => d.commits), 1) : 1
-  const weeklyCommitTotal = weeklyActivity.reduce((sum, d) => sum + d.commits, 0)
-  const yAxisLabels = Array.from(new Set([
-    maxWeeklyCommits,
-    Math.ceil(maxWeeklyCommits * 0.75),
-    Math.ceil(maxWeeklyCommits * 0.5),
-    Math.ceil(maxWeeklyCommits * 0.25),
-    0,
-  ]))
-
-  const currentStreak = summary?.streak ? summary.streak.current : 0;
-
-  const loadingElement = <div className="text-neutral-500 text-sm">Loading Data.</div>
+  const { totals, weeklyActivity, recentProjects, developmentActivity, streak, eventsError } = summary
+  const max = Math.max(...weeklyActivity.map(day => day.commits), 1)
+  const week = weeklyActivity.reduce((sum, day) => sum + day.commits, 0)
 
   return (
-    <div className="p-6 space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white tracking-wider">MY DEVELOPER DASHBOARD</h1>
-          <p className="text-sm text-neutral-400">Real-time development metrics and project overview</p>
+    <>
+      <SectionHeading section="overview">
+        <a className="xp-button" href={github} target="_blank" rel="noreferrer"><Icon name="internet" />View GitHub</a>
+      </SectionHeading>
+      <Group title="GitHub activity">
+        <dl className="xp-totals">
+          <div><dt>Repositories</dt><dd>{totals.totalRepos}</dd></div>
+          <div><dt>Total stars</dt><dd>{totals.totalStars}</dd></div>
+          <div><dt>Commits this week</dt><dd>{week}</dd></div>
+          <div><dt>Current streak</dt><dd>{streak.current} {streak.current === 1 ? "day" : "days"}</dd></div>
+        </dl>
+      </Group>
+      <Group title="Weekly commit activity">
+        <div className="xp-graph">
+          {weeklyActivity.map(day => (
+            <div key={day.date || day.day} title={`${day.date} · ${day.commits} commits`}>
+              <div className="xp-bar" style={{ height: `${day.commits / max * 100}%` }}><b>{day.commits}</b></div>
+              <span>{day.day}</span>
+            </div>
+          ))}
         </div>
-        <div className="flex gap-2">
-          <Badge className="bg-white/20 text-white">
-            <Activity className="w-3 h-3 mr-1" />
-            ONLINE
-          </Badge>
-        </div>
-      </div>
-
-      {/* GitHub Stats Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="bg-neutral-900 border-neutral-700">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs text-neutral-400 tracking-wider">REPOSITORIES</p>
-                <p className="text-2xl font-bold text-white font-mono">{totals?.totalRepos ?? 0}</p>
-              </div>
-              <Github className="w-8 h-8 text-white" />
+      </Group>
+      <Group title="Recent projects">
+        {recentProjects.length === 0 && <p className="xp-note">No recent projects available.</p>}
+        {recentProjects.map(project =>
+          <article className="xp-record" key={project.name}>
+            <Icon name="folder" size={30} />
+            <div>
+              <h3><a href={`${github}/${project.name}`} target="_blank" rel="noreferrer">{project.name}</a></h3>
+              <p>{project.description}</p>
+              <small>{[project.language, ...project.tags, `★ ${project.stars}`, project.lastUpdate].filter(Boolean).join(" · ")}</small>
             </div>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-neutral-900 border-neutral-700">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs text-neutral-400 tracking-wider">TOTAL STARS</p>
-                <p className="text-2xl font-bold text-white font-mono">{totals?.totalStars ?? 0}</p>
-              </div>
-              <Star className="w-8 h-8 text-white" />
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Commits and Streak */}
-        <Card className="bg-neutral-900 border-neutral-700">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs text-neutral-400 tracking-wider">COMMITS (7 days)</p>
-                <p className="text-2xl font-bold text-white font-mono">{weeklyCommitTotal}</p>
-              </div>
-              <Code className="w-8 h-8 text-white" />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-neutral-900 border-neutral-700">
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs text-neutral-400 tracking-wider">CURRENT STREAK</p>
-                <p className="text-2xl font-bold text-orange-500 font-mono">{currentStreak==0? "3": currentStreak} days</p>
-              </div>
-              <TrendingUp className="w-8 h-8 text-orange-500" />
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Main Dashboard Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Recent Projects */}
-        <Card className="lg:col-span-8 bg-neutral-900 border-neutral-700">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-neutral-300 tracking-wider">RECENT PROJECTS</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {recentProjects.length === 0 ? (
-                loadingElement
-              ) : (
-                recentProjects.map((project, index) => (
-                  <div
-                    key={index}
-                    className="border border-neutral-700 rounded p-4 hover:border-orange-500/50 transition-colors cursor-pointer"
-                  >
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="flex-1 space-y-2">
-                        <div className="flex items-center gap-3">
-                          <Code className="w-5 h-5 text-neutral-400" />
-                          <div>
-                            <h3 className="text-sm font-bold text-white tracking-wider">{project.name}</h3>
-                            <p className="text-xs text-neutral-400">{project.language || ""}</p>
-                          </div>
-                        </div>
-                        <p className="text-sm text-neutral-300 ml-8">{project.description || ""}</p>
-                        {Array.isArray(project.tags) && project.tags.length > 0 && (
-                          <div className="flex flex-wrap gap-2 ml-8">
-                            {project.tags.map((tag: string) => (
-                              <span key={tag} className="bg-neutral-800 text-orange-500 text-xs px-2 py-1 rounded">
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                      <div className="flex flex-col items-end gap-2">
-                        <div className="flex items-center gap-1 text-xs text-neutral-400">
-                          <Star className="w-3 h-3" />
-                          <span>{project.stars}</span>
-                        </div>
-                        <div className="text-xs text-neutral-500 font-mono">{project.lastUpdate}</div>
-                      </div>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Weekly Activity Chart */}
-        <Card className="lg:col-span-8 bg-neutral-900 border-neutral-700">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-neutral-300 tracking-wider">
-              WEEKLY COMMIT ACTIVITY
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            {!summary ? (
-              loadingElement
-            ) : (
-              <div className="h-56 grid grid-cols-[2.5rem_1fr] gap-3">
-                <div className="flex flex-col justify-between pb-6 text-xs text-neutral-500 font-mono text-right">
-                  {yAxisLabels.map((label, index) => (
-                    <span key={`${label}-${index}`}>{label}</span>
-                  ))}
-                </div>
-
-                <div className="relative h-full">
-                  <div className="absolute inset-x-0 top-0 bottom-6 flex flex-col justify-between opacity-30">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <div key={i} className="border-t border-neutral-700" />
-                    ))}
-                  </div>
-
-                  <div className="relative h-full grid grid-cols-7 gap-2 sm:gap-4">
-                    {weeklyActivity.map((day) => {
-                      const heightPercentage = day.commits === 0 ? 0 : Math.max(8, Math.min(100, (day.commits / maxWeeklyCommits) * 100))
-
-                      return (
-                        <div key={day.date || day.day} className="group flex h-full min-w-0 flex-col items-center justify-end gap-2">
-                          <div className="relative flex w-full flex-1 items-end justify-center">
-                            <div className="absolute -top-7 z-10 rounded bg-neutral-800 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 whitespace-nowrap">
-                              {day.date}: {day.commits} commits
-                            </div>
-                            <div
-                              className="w-full max-w-9 rounded-t bg-orange-500 transition-all duration-300 hover:bg-orange-400"
-                              style={{ height: `${heightPercentage}%` }}
-                              aria-label={`${day.day}: ${day.commits} commits`}
-                            />
-                          </div>
-                          <span className="h-4 text-xs text-neutral-400 font-mono">{day.day}</span>
-                        </div>
-                      )
-                    })}
-                  </div>
-                </div>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* Development Activity */}
-        <Card className="lg:col-span-4 bg-neutral-900 border-neutral-700">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-neutral-300 tracking-wider">DEVELOPMENT ACTIVITY</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3 max-h-80 overflow-y-auto">
-              {!summary ? (
-                loadingElement
-              ) : summary.eventsError ? (
-                <div className="text-orange-500 text-sm text-center py-4">
-                  <div className="font-semibold mb-1">Error fetching activity data</div>
-                  <div className="text-xs text-neutral-400">{summary.eventsError.message}</div>
-                </div>
-              ) : developmentActivity && developmentActivity.length > 0 ? (
-                developmentActivity.map((activity, index) => (
-                  <div
-                    key={index}
-                    className="text-xs border-l-2 border-orange-500 pl-3 hover:bg-neutral-800 p-2 rounded transition-colors"
-                  >
-                    <div className="text-neutral-500 font-mono">{activity.time}</div>
-                    <div className="text-white">
-                      {activity.action} <a className="text-orange-500 font-mono" href={activity.url} target="_blank" rel="noreferrer">{activity.repo}</a>
-                      {activity.branch && (
-                        <span>
-                          {" "}
-                          on <span className="text-neutral-300 font-mono">{activity.branch}</span>
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <div className="text-neutral-500 text-sm text-center py-4">
-                  No recent development activity found
-                </div>
-              )}
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
+          </article>
+        )}
+      </Group>
+      <Group title="Development activity">
+        {eventsError ? <p className="xp-note">{eventsError.message}</p> :
+          developmentActivity.length === 0 && <p className="xp-note">No recent activity available.</p>}
+        {developmentActivity.map((event, index) =>
+          <p className="xp-event" key={index}>
+            <small>{event.time}</small>
+            <span>{event.action} <a href={event.url} target="_blank" rel="noreferrer">{event.repo}</a>
+              {event.branch && ` on ${event.branch}`}</span>
+          </p>
+        )}
+      </Group>
+    </>
   )
 }

@@ -1,0 +1,167 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: white;
+  background: #000;
+  font-family: Tahoma, Arial, sans-serif;
+  user-select: none;
+}
+.screen::backdrop { background: transparent; }
+.screen[open] { display: grid; place-items: center; }
+.screen[data-welcome="true"] { animation: fadeOut .32s .94s ease-in both; }
+
+.boot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: min(10.2vw, 8.5vh, clamp(52px, 5.2vw, 72px));
+  margin-bottom: 5vh;
+}
+.mark {
+  width: 2.54em;
+  margin-bottom: .31em;
+  overflow: visible;
+}
+.piece { animation: assemble .46s cubic-bezier(.2,.8,.26,1) both; }
+.piece:nth-child(1) { --x: -18px; --y: -12px; }
+.piece:nth-child(2) { --x: -20px; --y: 13px; animation-delay: .06s; }
+.piece:nth-child(3) { --x: 12px; --y: -16px; animation-delay: .12s; }
+.piece:nth-child(4) { --x: 25px; --y: 8px; animation-delay: .18s; }
+.name {
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  line-height: 1.1;
+  letter-spacing: -.065em;
+  white-space: nowrap;
+  animation: appear .36s .18s ease-out both;
+}
+.name strong { font-weight: 700; }
+.name sup {
+  position: relative;
+  top: -.89em;
+  margin-left: .13em;
+  font: bold italic .51em/1 Arial, sans-serif;
+  letter-spacing: -.08em;
+  color: #ff7416;
+}
+.title {
+  font-size: max(15px, .38em);
+  letter-spacing: .015em;
+  color: #f4f6ff;
+  animation: appear .36s .26s ease-out both;
+}
+
+/* Three beveled blocks travelling through an XP-style marquee. */
+.track {
+  width: clamp(156px, 3.25em, 210px);
+  margin-top: clamp(24px, 6vh, 66px);
+  padding: 2px;
+  border: 2px solid #b5b5b5;
+  border-radius: 7px;
+  overflow: hidden;
+  animation: appear .22s .3s both;
+}
+.track > div {
+  display: flex;
+  gap: 2px;
+  height: clamp(11px, .21em, 15px);
+  animation: bootProgress 1.02s .27s linear infinite both;
+}
+.track i {
+  width: 6%;
+  border-radius: 1px;
+  background: linear-gradient(#2848b5, #8cafef 18%, #4269dc 48%, #1940ba 55%, #305ad6 90%, #1a3b9f);
+  box-shadow: inset 1px 0 #7495f799, inset -1px 0 #183aaa;
+}
+.welcome {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  background: radial-gradient(ellipse 83% 110% at 0 0, #a2beef, transparent 64%), #587fda;
+}
+.welcome::before, .welcome::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 13%;
+}
+.welcome::before {
+  top: 0;
+  background: linear-gradient(90deg, #0b3497, #00319b) top / 100% calc(100% - 3px) no-repeat,
+    linear-gradient(90deg, #5b88db, #fff 23%, #86aaef 57%, #426cce);
+}
+.welcome::after {
+  bottom: 0;
+  background: linear-gradient(90deg, #0738a6, #003299) bottom / 100% calc(100% - 3px) no-repeat,
+    linear-gradient(90deg, #8a6314, #ffb329 12%, #ffe498 32%, #f19b13 62%, #9b5c08);
+}
+.user {
+  display: flex;
+  align-items: center;
+  gap: .43em;
+  font: bold italic clamp(36px, min(5.4vw, 11vh), 76px)/1 "Trebuchet MS", Arial, sans-serif;
+  text-shadow: 2px 3px 3px #1e4496;
+  letter-spacing: -.045em;
+}
+.user img {
+  width: 1.45em;
+  height: 1.45em;
+  border-radius: .18em;
+  border: 3px solid white;
+  box-shadow: 0 0 0 1px #345ca2, 1px 3px 6px #0e358899;
+}
+.screen[data-welcome="true"] .welcome { animation: appear .22s ease-out both; }
+.screen[data-welcome="true"] .user { animation: appear .26s .1s ease-out both; }
+.footer {
+  position: absolute;
+  inset: auto 0 0;
+  height: 13%;
+  min-height: 44px;
+  padding-inline: 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: appear .36s both;
+}
+.footer > span {
+  font: bold italic clamp(16px, 1.55vw, 24px) Arial, sans-serif;
+  letter-spacing: -.055em;
+}
+.footer > span span { color: #ff8b28; }
+.footer button {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 44px;
+  padding-inline: 8px;
+  color: #dae3f6;
+  font-size: 14px;
+}
+.footer button:hover { color: white; text-decoration: underline; }
+.footer button:focus-visible { outline: 1px dotted white; outline-offset: -4px; }
+
+@keyframes assemble {
+  from { transform: translate(var(--x), var(--y)); opacity: 0; }
+  to { transform: translate(0, 0); opacity: 1; }
+}
+@keyframes bootProgress {
+  from { transform: translateX(-23%); }
+  to { transform: translateX(103%); }
+}
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}

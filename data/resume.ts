@@ -1,11 +1,21 @@
 export const resume = {
+  title: "AI Product Engineer",
+  profile: "I take AI agents from prototype to production. At Ray, I helped turn a job search app into a voice and chat agent that interviewed candidates, found relevant openings, and explained each match.",
   education: [
     {
       degree: "Bachelor of Science in Systems Engineering",
       university: "Faculty of Exact Sciences, UNICEN",
       location: "Tandil, Buenos Aires, Argentina",
-      startDate: "2023-03",
-      endDate: "Present",
+      startDate: "Mar 2023",
+      endDate: "2027 (expected)",
+      description: "",
+    },
+    {
+      degree: "University Diploma in Artificial Intelligence (DUIA)",
+      university: "UNICEN",
+      location: "Tandil, Argentina",
+      startDate: "2026 coursework",
+      endDate: "",
       description: "",
     },
   ],
@@ -29,10 +39,16 @@ export const resume = {
       details: "Completed the A1 level of Finnish language proficiency, demonstrating basic communication skills and understanding of the language.",
     },
     {
-      name: "Italian Elemental",
+      name: "Elementary Italian",
       organization: "Universidad Nacional del Centro de la Provincia de Buenos Aires (UNICEN)",
       date: "2026",
-      details: "Ongoing course",
+      details: "Elementary Italian language course",
+    },
+    {
+      name: "French language course",
+      organization: "UNICEN",
+      date: "2026",
+      details: "French for academic settings",
     },
   ],
   languages: [
@@ -53,63 +69,81 @@ export const resume = {
     },
     {
       name: "Italian",
-      level: "Elemental",
+      level: "Elementary",
       description: "Basic communication skills",
     },
     {
       name: "French",
-      level: "Elemental",
-      description: "Specialized on communication under academic settings",
+      level: "Elementary",
+      description: "Communication in academic settings",
     },
   ],
   workExperience: [
-     {
-       title: "Security Delivery IAM",
-       company: "Accenture",
-       location: "Buenos Aires, Argentina",
-       startDate: "2024-03",
-       endDate: "Present",
-       description: "",
-       achievements: [
-         "Achievement 1: Expounded user guides and troubleshooting to request internal access for more than 1700 roles and 450 applications.",
-         "Achievement 2: Responsible for user access migration from on-prem servers to centralized compliant system following group policies, SOX regulations and cloud resource management.",
-       ],
-     },
-
-     {
-       title: "Cashier & Support Staff",
-       company: "La Esquina de Azu",
-       location: "Pinamar, Buenos Aires, Argentina",
-       startDate: "2020-01",
-       endDate: "2024-03Summer Job)",
-       description: "Summer Job involving customer service, cashier, and support staff.",
-       achievements: [
-         "Achievement 1: Handled cash and card payments while providing friendly service to customers",
-         "Achievement 2: Helped with daily operations beyond the cashier role, including restocking, cleaning, and organizing orders",
-         "Achievement 3: Assisted with inventory management and ensured the store was well-stocked and organizedApplied communication and active listening skills to understand customer needs and to resolve issues on the spot.",
-       ],
-     },
-
-
+    {
+      title: "Full Stack Engineer",
+      company: "Ray (formerly Aplicar)",
+      url: "https://rayagent.io/",
+      location: "Argentina",
+      startDate: "Mar 2026",
+      endDate: "Dec 2026",
+      description: "I helped shape how candidates interacted with Ray, from the first mobile app to an AI agent that could conduct interviews and recommend jobs.",
+      achievements: [
+        "Built a LangGraph agent that used tools to search job listings, update candidate profiles, and explain recommendations in a Next.js dashboard.",
+        "Designed voice and chat interviews with LiveKit so candidates could pause and resume without repeating their answers.",
+        "Instrumented agent workflows with OpenTelemetry and Grafana to trace tool calls and track model costs per conversation.",
+        "Built the original React Native and Expo app and an Express API that tailored résumés to individual job applications.",
+      ],
+    },
+    {
+      title: "IT Support Technician, Identity and Access Management",
+      company: "Accenture",
+      location: "Buenos Aires, Argentina",
+      startDate: "Mar 2024",
+      endDate: "Dec 2025",
+      description: "",
+      achievements: [
+        "Helped migrate access for more than 1,700 roles and 450 applications to a centralized platform.",
+        "Automated checks for Azure groups that fell outside SOX policies using PowerShell and Python.",
+        "Wrote troubleshooting guides and helped teams resolve access issues during the migration.",
+      ],
+    },
+    {
+      title: "Cashier & Support Staff",
+      company: "La Esquina de Azu",
+      location: "Pinamar, Buenos Aires, Argentina",
+      startDate: "Jan 2020",
+      endDate: "Mar 2024",
+      description: "Seasonal work during summer breaks.",
+      achievements: [
+        "Handled cash and card payments, assisted customers and kept inventory records up to date.",
+      ],
+    },
   ],
   softSkills: [
-    "Collaborative team player: Collaborated effectively in a team environment to design and configure a scalable network infrastructure project for UNICEN using both IPv4 (with VLSM and static routing) and IPv6 (with RIPng).",
-    "Communicative: Coordinated with peers; professionally assist cross-functional teams with troubleshooting access, guiding users of internal systems, and supporting data corrections and migrations.",
-    "Problem-solver: Identify and solve problems to improve the efficiency of the team.",
+    "I worked with classmates at UNICEN to design a network supporting both IPv4 and IPv6.",
+    "At Accenture, I helped teams across different countries troubleshoot access and document fixes.",
+    "I trace issues across systems, from user permissions to application logs, and explain the cause to the people affected.",
   ],
   technicalSkills: {
     sections: [
       {
         title: "Programming Languages",
         description: "",
-        items: ["TypeScript/JavaScript", "Python", "C++", "SQL", "Bash", "Go"],
+        items: ["TypeScript", "JavaScript", "Java", "Python", "C++", "SQL", "Bash", "Go"],
       },
       {
-        title: "Full-stack TypeScript",
+        title: "Conversational AI",
+        description: "",
+        items: ["LiveKit", "LangGraph", "Vertex AI", "Voice agents", "Streaming chat", "Tool calling"],
+      },
+      {
+        title: "Web and mobile",
         description: "",
         items: [
           "Next.js 15/16",
           "React 18/19",
+          "React Native",
+          "Expo",
           "Vite",
           "Astro",
           "Tailwind CSS",
@@ -123,6 +157,10 @@ export const resume = {
         items: [
           "Node.js",
           "Express",
+          "Hono",
+          "Spring Boot",
+          "RabbitMQ",
+          "Server-sent events",
           "REST APIs",
           "Authentication middleware",
           "OAuth/PKCE",
@@ -175,6 +213,9 @@ export const resume = {
           "Docker",
           "Docker Compose",
           "Dokploy",
+          "Coolify",
+          "Linux",
+          "Nginx",
           "GitHub Actions",
           "CI linting",
           "Type checking",

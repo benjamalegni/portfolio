@@ -138,12 +138,12 @@ export async function fetchYearlyCommits(username: string): Promise<YearlyCommit
   }
 }
 
-export async function buildGithubSummary(username: string): Promise<GithubSummary> {
+export async function buildGithubSummary(username: string, repositories?: Project[]): Promise<GithubSummary> {
   console.log(`[Summary] Building GitHub summary for username='${username}'`)
   
   let reposAll: Project[] = []
   try {
-    reposAll = await fetchUserRepos(username)
+    reposAll = repositories ?? await fetchUserRepos(username)
   } catch (err) {
     console.warn(`[Summary] fetchUserRepos failed, continuing without repos: ${(err as any)?.message || err}`)
   }

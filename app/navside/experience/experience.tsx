@@ -1,199 +1,51 @@
-"use client"
-
-import { useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Target, Clock, AlertTriangle, CheckCircle, XCircle, GraduationCap, Award } from "lucide-react"
 import { resume } from "@/data/resume"
+import { Group, Icon, resumeUrl, SectionHeading } from "../../dashboard/xp"
 
 export default function ExperiencePage() {
-
-  // Work experience from resume (optional)
-  const professionalExperience: Array<{
-    title: string
-    company: string
-    location?: string
-    startDate?: string
-    endDate?: string
-    description?: string
-    achievements?: string[]
-  }> = Array.isArray((resume as any).workExperience) ? ((resume as any).workExperience as any[]) : []
-
-  // Education from resume
-  const education = resume.education.map((e) => ({
-    degree: e.degree,
-    university: e.university,
-    location: e.location,
-    startDate: e.startDate,
-    endDate: e.endDate,
-    description: e.description,
-  }))
-
-  // Certifications from resume
-  const certifications = resume.certifications.map((c) => ({
-    name: c.name,
-    organization: c.organization,
-    date: c.date,
-    details: c.details,
-  }))
-
-
   return (
-    <div className="p-6 space-y-6">
-
-      {/*  component header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white tracking-wider">PROFESSIONAL EXPERIENCE</h1>
-          <p className="text-sm text-neutral-400">Career overview and accomplishments</p>
-        </div>
-      </div>
-
-      {/* Professional Experience Timeline */}
-      <div className="space-y-6">
-        <h2 className="text-xl font-bold text-white tracking-wider">WORK EXPERIENCE</h2>
-        <div className="space-y-4">
-          {professionalExperience.length === 0 ? (
-            <p className="text-neutral-500 text-sm">No work experience provided.</p>
-          ) : (
-            professionalExperience.map((experience, index) => (
-              <Card
-                key={index}
-                className="bg-neutral-900 border-neutral-700 hover:border-orange-500/50 transition-colors"
-              >
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-sm font-bold text-white tracking-wider">{experience.title}</CardTitle>
-                  <p className="text-xs text-neutral-400 font-mono">
-                    {experience.company}
-                    {experience.location ? ` - ${experience.location}` : ""}
-                  </p>
-                  {(experience.startDate || experience.endDate) && (
-                    <p className="text-xs text-neutral-400 font-mono">
-                      {experience.startDate || ""} {experience.endDate ? `- ${experience.endDate}` : ""}
-                    </p>
-                  )}
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  {experience.description && (
-                    <p className="text-sm text-neutral-300">{experience.description}</p>
-                  )}
-                  {experience.achievements && experience.achievements.length > 0 && (
-                    <div className="space-y-2">
-                      <h4 className="text-xs font-medium text-neutral-300 tracking-wider">ACHIEVEMENTS</h4>
-                      <ul className="list-disc list-inside space-y-1">
-                        {experience.achievements.map((achievement, i) => (
-                          <li key={i} className="text-sm text-neutral-300">
-                            {achievement}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-            ))
-          )}
-        </div>
-      </div>
-
-      {/* Education Section */}
-      <div className="space-y-6">
-        <h2 className="text-xl font-bold text-white tracking-wider">EDUCATION</h2>
-        <div className="space-y-4">
-          {education.map((edu, index) => (
-            <Card
-              key={index}
-              className="bg-neutral-900 border-neutral-700 hover:border-orange-500/50 transition-colors"
-            >
-              <CardHeader className="pb-3 mb-2">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <CardTitle className="text-sm font-bold text-white tracking-wider">{edu.degree}</CardTitle>
-                    <p className="text-xs text-neutral-400 font-mono">{edu.university}</p>
-
-                    {(edu.startDate || edu.endDate) && (
-                      <p className="text-xs text-neutral-400 font-mono">
-                        {edu.startDate || ""} {edu.endDate ? `- ${edu.endDate}` : ""}
-                      </p>
-                    )}
-                  </div>
-                  <GraduationCap className="w-6 h-6 text-white" />
-                </div>
-              </CardHeader>
-              {edu.description && (
-                <CardContent className="space-y-4">
-                  <p className="text-sm text-neutral-300">{edu.description}</p>
-                </CardContent>
-              )}
-            </Card>
-          ))}
-        </div>
-      </div>
-
-      {/* Certifications Section */}
-      <div className="space-y-6">
-        <h2 className="text-xl font-bold text-white tracking-wider">CERTIFICATIONS</h2>
-        <div className="space-y-4">
-          {certifications.length === 0 ? (
-            <p className="text-neutral-500 text-sm">No certifications provided.</p>
-          ) : (
-            certifications.map((cert, index) => (
-              <Card
-                key={index}
-                className="bg-neutral-900 border-neutral-700 hover:border-orange-500/50 transition-colors"
-              >
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-sm font-bold text-white tracking-wider">{cert.name}</CardTitle>
-                  <p className="text-xs text-neutral-400 font-mono">{cert.organization}</p>
-                  <p className="text-xs text-neutral-400 font-mono">Date: {cert.date}</p>
-                </CardHeader>
-                {cert.details && (
-                  <CardContent>
-                    <p className="text-sm text-neutral-300">{cert.details}</p>
-                  </CardContent>
-                )}
-              </Card>
-            ))
-          )}
-        </div>
-      </div>
-
-      {/* Achievements and Recognitions Section 
-      <div className="space-y-6">
-        <h2 className="text-xl font-bold text-white tracking-wider">ACHIEVEMENTS & RECOGNITIONS</h2>
-        <div className="space-y-4">
-          {achievementsAndRecognitions.length === 0 ? (
-            <p className="text-neutral-500 text-sm">No achievements provided.</p>
-          ) : (
-            achievementsAndRecognitions.map((achievement, index) => (
-              <Card
-                key={index}
-                className="bg-neutral-900 border-neutral-700 hover:border-orange-500/50 transition-colors"
-              >
-                <CardHeader className="pb-3">
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <CardTitle className="text-sm font-bold text-white tracking-wider">{achievement.title}</CardTitle>
-                      {achievement.organization && (
-                        <p className="text-xs text-neutral-400 font-mono">{achievement.organization}</p>
-                      )}
-                      {achievement.date && (
-                        <p className="text-xs text-neutral-400 font-mono">Date: {achievement.date}</p>
-                      )}
-                    </div>
-                    <Award className="w-6 h-6 text-white" />
-                  </div>
-                </CardHeader>
-                {achievement.description && (
-                  <CardContent className="space-y-4">
-                    <p className="text-sm text-neutral-300">{achievement.description}</p>
-                  </CardContent>
-                )}
-              </Card>
-            ))
-          )}
-        </div>
-      </div>
-      */}
-    </div>
+    <>
+      <SectionHeading section="experience">
+        <a className="xp-button" href={resumeUrl} download><Icon name="resume" />Download resume</a>
+      </SectionHeading>
+      <Group title="Work experience">
+        {resume.workExperience.map(job => (
+          <article className="xp-record" key={job.company}>
+            <Icon name="case" size={32} />
+            <div>
+              <h3>{job.title}</h3>
+              <p>{"url" in job ? <a href={job.url} target="_blank" rel="noreferrer">{job.company}</a> : job.company} · {job.location}</p>
+              <small>{job.startDate} – {job.endDate}</small>
+              {job.description && <p>{job.description}</p>}
+              <ul>{job.achievements.map(text => <li key={text}>{text}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </Group>
+      <Group title="Education">
+        {resume.education.map(education => (
+          <article className="xp-record" key={education.degree}>
+            <Icon name="resume" size={32} />
+            <div>
+              <h3>{education.degree}</h3>
+              <p>{education.university} · {education.location}</p>
+              <small>{[education.startDate, education.endDate].filter(Boolean).join(" – ")}</small>
+              {education.description && <p>{education.description}</p>}
+            </div>
+          </article>
+        ))}
+      </Group>
+      <Group title="Certifications">
+        {resume.certifications.map(cert => (
+          <article className="xp-record" key={cert.name}>
+            <Icon name="resume" size={28} />
+            <div>
+              <h3>{cert.name} · {cert.date}</h3>
+              <p>{cert.organization}</p>
+              <small>{cert.details}</small>
+            </div>
+          </article>
+        ))}
+      </Group>
+    </>
   )
 }
