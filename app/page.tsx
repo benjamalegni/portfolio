@@ -1,15 +1,27 @@
+import Bubbles from "./intro/bubbles"
+import { MapPin } from "lucide-react"
+import { visitedCountries } from "@/data/visitedCountries"
 import GlobeReveal from "./intro/rotatingGlobe/GlobeReveal"
 import IntroText from "./intro/intro-text"
+import styles from "./intro/intro-text.module.css"
 
 export default function HomePage() {
   return (
-    <div className="flex flex-row h-screen overflow-hidden">
-      <div className="relative z-10 flex flex-col gap-4 m-14">
+    <main className={styles.welcome} style={{ backgroundImage: `url("${process.env.NEXT_PUBLIC_BASE_PATH || ""}/assets/aero/lake.webp")` }}>
+      <Bubbles />
+      <div className={styles.scene}>
         <IntroText />
+        <figure className={styles.planet}>
+          <div className={styles.canvas}>
+            <GlobeReveal />
+          </div>
+          <figcaption>
+            <MapPin size={17} aria-hidden="true" />
+            <strong>{visitedCountries.length} countries visited</strong>
+            <span>Tap a marker to explore</span>
+          </figcaption>
+        </figure>
       </div>
-      <aside className="relative z-0 w-full h-full flex flex-col items-center justify-center gap-4">
-        <GlobeReveal />
-      </aside>
-    </div>
+    </main>
   )
 }

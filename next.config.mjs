@@ -3,6 +3,8 @@ const isGhPagesProjectUrl = process.env.GITHUB_PAGES_PROJECT === 'true'
 
 const nextConfig = {
   output: 'export',
+  // The development badge otherwise covers the desktop's Start button.
+  devIndicators: false,
   images: { unoptimized: true },
 
   ...(isGhPagesProjectUrl ? { basePath: '/portfolio' } : {}),

@@ -1,20 +1,21 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Geist_Mono as GeistMono } from "next/font/google"
+import { resume } from "@/data/resume"
+import { PortfolioStartup } from "./intro/portfolio-startup"
 import "./globals.css"
 
-const geistMono = GeistMono({ subsets: ["latin"] })
-
 export const metadata: Metadata = {
-  title: "Luka Malegni - Portfolio",
-  description: 'This is Luka Malegni\'s portfolio website, showcasing his work and projects in web development and design.',
+  title: `Luka Malegni | ${resume.title}`,
+  description: "Luka Malegni is an AI Product Engineer who builds voice and chat agents. Explore his work on conversational job search at Ray and other products.",
   metadataBase: new URL('https://malegni.com'),
 }
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
-    <html lang="es">
-      <body className={`${geistMono.className} bg-black text-white antialiased`}>{children}</body>
+    <html lang="en">
+      <body className="bg-black text-white antialiased">
+        <PortfolioStartup title={resume.title}>{children}</PortfolioStartup>
+      </body>
     </html>
   )
 }

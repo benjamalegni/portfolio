@@ -1,6 +1,7 @@
 "use client"
 
-import { useCallback, useMemo, useRef, useState } from "react"
+import { basePath } from "../dashboard/xp"
+import { useCallback, useMemo, useRef } from "react"
 
 const FPS = 60
 const X_STEPS = 25
@@ -18,7 +19,6 @@ export function EyeBallzSidebarVideo({ src }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const rafRef = useRef<number | null>(null)
-  const [isLoaded, setIsLoaded] = useState(false)
 
   const centerTime = useMemo(() => {
     const centerX = Math.floor(X_STEPS / 2)
@@ -81,7 +81,7 @@ export function EyeBallzSidebarVideo({ src }: Props) {
       ref={containerRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="group relative w-full overflow-hidden rounded-lg border border-orange-500/30 bg-neutral-950/80"
+      className="xp-portrait" title="Hover over me!"
     >
       <video
         ref={videoRef}
@@ -94,13 +94,10 @@ export function EyeBallzSidebarVideo({ src }: Props) {
         onLoadedMetadata={(event) => {
           event.currentTarget.pause()
           event.currentTarget.currentTime = centerTime
-          setIsLoaded(true)
         }}
-        className="block h-48 w-full object-cover transition-transform duration-200 group-hover:scale-[1.06]"
+        aria-label="Luka Malegni"
+        poster={`${basePath}/assets/xp/luka.webp`}
       />
-      {!isLoaded && (
-        <div className="absolute inset-0 animate-pulse rounded-md bg-neutral-950/80" />
-      )}
     </div>
   )
 }

@@ -1,6 +1,7 @@
 import type { Project } from "@/types/project_type"
 
 const GITHUB_API_BASE = "https://api.github.com"
+export const githubUsername = process.env.NEXT_PUBLIC_GITHUB_USERNAME || "benjamalegni"
 
 function normalizeWorkerBase(): string | null {
   const base = process.env.NEXT_PUBLIC_PORTFOLIO_WORKER_URL
@@ -12,13 +13,21 @@ function normalizeWorkerBase(): string | null {
 
 const WORKER_BASE_URL = normalizeWorkerBase()
 
+// The static export keeps a snapshot in case the browser cannot reach the worker.
+function readWorker(url: URL) {
+  return fetch(url, {
+    cache: typeof window === "undefined" ? "force-cache" : "no-store",
+    signal: AbortSignal.timeout(10000),
+  })
+}
+
 async function fetchWorkerRepositories(username: string): Promise<Project[] | null> {
   if (!WORKER_BASE_URL) return null
 
   try {
     const url = new URL(`${WORKER_BASE_URL}/repos`)
     url.searchParams.set("username", username)
-    const res = await fetch(url.toString(), { cache: "no-store" })
+    const res = await readWorker(url)
     if (!res.ok) return null
     const data = (await res.json().catch(() => null)) as { projects?: Project[] } | null
     const projects = Array.isArray(data?.projects) ? (data!.projects as Project[]) : null
@@ -72,7 +81,7 @@ export async function fetchCommitsFromWorker(username: string, period: 'week' | 
   try {
     const url = new URL(`${WORKER_BASE_URL}/commits/${period}`)
     url.searchParams.set("username", username)
-    const res = await fetch(url.toString(), { cache: "no-store" })
+    const res = await readWorker(url)
     if (!res.ok) {
       console.warn(`[GitHub Worker] /commits/${period} returned ${res.status}`)
       return null
