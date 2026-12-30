@@ -13,12 +13,15 @@
 }
 
 .scene {
+  pointer-events: none;
   width: min(87%, 1440px);
   display: grid;
   grid-template-columns: 48% 52%;
   align-items: center;
   padding: 44px 0 max(70px, 10vh);
 }
+
+.panel, .planet { pointer-events: auto; }
 
 .panel {
   position: relative;
@@ -60,7 +63,7 @@
   text-shadow: 0 1px 1px white;
 }
 
-.panel p { max-width: 47ch; margin: 20px 0 30px; font-size: clamp(16px, 1.22vw, 20px); line-height: 1.55; }
+.panel p { max-width: 47ch; margin: 20px 0 30px; font-size: clamp(16px, 1.22vw, 20px); line-height: 1.55; text-wrap: pretty; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
 .actions a {
   display: inline-flex;
