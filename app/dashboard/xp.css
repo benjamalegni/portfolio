@@ -49,6 +49,8 @@
 .xp-workspace { position: relative; height: calc(100% - var(--taskbar-height)); }
 .xp-icon { flex: none; object-fit: contain; user-select: none; }
 .xp-shortcuts {
+  position: relative;
+  touch-action: pinch-zoom;
   height: 100%;
   padding: 17px 5px;
   display: flex;
@@ -59,7 +61,7 @@
   font-size: 13px;
   user-select: none;
 }
-.xp-shortcuts > * {
+.xp-shortcuts > [data-shortcut] {
   width: 100px;
   padding: 3px 0;
   display: flex;
@@ -70,8 +72,8 @@
 }
 .xp-shortcuts img { filter: drop-shadow(1px 2px 1px #10234977); }
 .xp-shortcuts span { padding: 0 3px; }
-.xp-shortcuts > :is(:hover,:focus-visible) span { background: #145bb7; text-shadow: none; outline: 1px dotted #eee; }
-.xp-shortcuts > :active img { filter: brightness(.72) saturate(1.45); }
+.xp-shortcuts > :is(:hover,:focus-visible,[data-selected]) span { background: #145bb7; text-shadow: none; outline: 1px dotted #eee; }
+.xp-shortcuts > :is(:active,[data-selected]) img { filter: brightness(.72) saturate(1.45); }
 
 /* Luna window borders and title controls */
 .xp-frame {

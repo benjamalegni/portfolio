@@ -6,7 +6,7 @@ import "./globals.css"
 
 export const metadata: Metadata = {
   title: `Luka Malegni | ${resume.title}`,
-  description: "Luka Malegni is an AI Product Engineer who builds voice and chat agents. Explore his work on conversational job search at Ray and other products.",
+  description: "Explore Luka Malegni’s work as an AI Product Engineer across web and mobile apps, conversational AI, restaurant ordering systems, and access management.",
   metadataBase: new URL('https://malegni.com'),
 }
 

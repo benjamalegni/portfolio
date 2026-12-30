@@ -1,6 +1,6 @@
 export const resume = {
   title: "AI Product Engineer",
-  profile: "I take AI agents from prototype to production. At Ray, I helped turn a job search app into a voice and chat agent that interviewed candidates, found relevant openings, and explained each match.",
+  profile: "I take web and mobile apps from prototype to production. I’ve built voice and chat agents that can resume interrupted conversations, connected online orders to kitchen printers, and automated access checks for IT teams.",
   education: [
     {
       degree: "Bachelor of Science in Systems Engineering",
